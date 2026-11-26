@@ -156,7 +156,9 @@ function phpunit_setup_normal() {
     echo "============================================================================"
     local initcmd
     phpunit_initcmd initcmd # By nameref.
-    docker exec -t -u www-data "${WEBSERVER}" "${initcmd[@]}"
+    docker exec -t -u www-data \
+        -e COMPOSER_AUTH -e COMPOSER_CACHE_DIR -e COMPOSER_MAX_PARALLEL_HTTP \
+        "${WEBSERVER}" "${initcmd[@]}"
     echo "============================================================================"
     echo ">>> stopsection <<<"
 }
